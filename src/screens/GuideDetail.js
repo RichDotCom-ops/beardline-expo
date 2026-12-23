@@ -1,10 +1,11 @@
 // Guide detail — stage-by-stage cards, do & don't, save to my plan.
 // Opened as an overlay from Guides, Home, and Profile.
 import React from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { C, FONT } from '../theme';
 import { useStore, toggleSavedGuide } from '../store';
+import { guideCover } from '../imagery';
 import Icon, { BeardGlyph } from '../components/Icon';
 import { Sub, Chip, PrimaryButton } from '../components/ui';
 
@@ -30,21 +31,35 @@ export default function GuideDetail({ guide, onBack, showToast }) {
         <Text style={styles.title}>{guide.title}</Text>
         <Sub style={{ marginTop: 5 }}>{guide.subtitle}</Sub>
 
-        <View style={styles.hero}>
-          {guide.kind === 'style' ? (
-            <BeardGlyph style={guide.glyph} size={76} />
-          ) : (
-            <Icon name={guide.glyph} size={54} color={C.accentDeep} />
-          )}
-          <View style={styles.heroTag}>
-            <Chip label={guide.heroTag} light />
-          </View>
-          {isMine && (
-            <View style={styles.heroMine}>
-              <Chip label="Your guide" accent />
+        {guideCover(guide) ? (
+          <View style={styles.heroPhoto}>
+            <Image source={guideCover(guide)} style={styles.heroImg} resizeMode="cover" />
+            <View style={styles.heroTag}>
+              <Chip label={guide.heroTag} light />
             </View>
-          )}
-        </View>
+            {isMine && (
+              <View style={styles.heroMine}>
+                <Chip label="Your guide" accent />
+              </View>
+            )}
+          </View>
+        ) : (
+          <View style={styles.hero}>
+            {guide.kind === 'style' ? (
+              <BeardGlyph style={guide.glyph} size={76} />
+            ) : (
+              <Icon name={guide.glyph} size={54} color={C.accentDeep} />
+            )}
+            <View style={styles.heroTag}>
+              <Chip label={guide.heroTag} light />
+            </View>
+            {isMine && (
+              <View style={styles.heroMine}>
+                <Chip label="Your guide" accent />
+              </View>
+            )}
+          </View>
+        )}
 
         {guide.stages.map((s, i) => (
           <View key={i} style={styles.stage}>
@@ -94,10 +109,15 @@ const styles = StyleSheet.create({
   backText: { fontFamily: FONT.semibold, fontSize: 16, color: C.accent },
   title: { fontFamily: FONT.serifBold, fontSize: 27, lineHeight: 31, color: C.ink, marginTop: 8 },
   hero: {
-    marginTop: 12, height: 118, borderRadius: 20, backgroundColor: C.inkSoft,
+    marginTop: 12, height: 118, borderRadius: 24, backgroundColor: C.inkSoft,
     borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center',
     position: 'relative', overflow: 'hidden',
   },
+  heroPhoto: {
+    marginTop: 12, height: 216, borderRadius: 24, backgroundColor: C.surface2,
+    position: 'relative', overflow: 'hidden',
+  },
+  heroImg: { width: '100%', height: '100%' },
   heroTag: { position: 'absolute', bottom: 9, left: 9 },
   heroMine: { position: 'absolute', top: 9, right: 9 },
   stage: {
@@ -105,11 +125,11 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface, borderWidth: 1, borderColor: C.line,
     borderRadius: 20, paddingVertical: 12, paddingHorizontal: 15,
   },
-  wk: { width: 62 },
+  wk: { width: 74 },
   wkText: {
     backgroundColor: C.accentSoft, color: C.accentDeep, overflow: 'hidden',
-    fontFamily: FONT.bold, fontSize: 10.5, letterSpacing: 0.4, textAlign: 'center',
-    paddingVertical: 6, paddingHorizontal: 2, borderRadius: 9, lineHeight: 14,
+    fontFamily: FONT.bold, fontSize: 10, letterSpacing: 0.2, textAlign: 'center',
+    paddingVertical: 6, paddingHorizontal: 4, borderRadius: 9, lineHeight: 14,
   },
   cardText: { flex: 1 },
   stageTitle: { fontFamily: FONT.bold, fontSize: 15.5, color: C.ink },

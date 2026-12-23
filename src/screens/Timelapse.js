@@ -60,7 +60,7 @@ export default function Timelapse({ onClose }) {
         onPress={() => setPlaying((p) => !p)}
         style={({ pressed }) => [styles.playBtn, pressed && { opacity: 0.85 }]}
       >
-        <Icon name={playing ? 'pause' : 'play'} size={16} color={C.ink} />
+        <Icon name={playing ? 'pause' : 'play'} size={16} color={C.inkDark} />
         <Text style={styles.playText}>
           {playing ? 'Pause' : 'Play'} · {idx + 1} of {items.length}
         </Text>
@@ -70,7 +70,7 @@ export default function Timelapse({ onClose }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#171310', paddingHorizontal: 20 },
+  safe: { flex: 1, backgroundColor: '#0e0e11', paddingHorizontal: 20 },
   topRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6,
   },
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   },
   stage: {
     marginTop: 16, borderRadius: 24, overflow: 'hidden', position: 'relative',
-    aspectRatio: 3 / 4, backgroundColor: '#2b241c',
+    aspectRatio: 3 / 4, backgroundColor: C.surface2,
   },
   img: { width: '100%', height: '100%' },
   dayTag: {
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center', marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: 8,
     backgroundColor: C.cream, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 20,
   },
-  playText: { fontFamily: FONT.semibold, fontSize: 15, color: C.ink },
+  playText: { fontFamily: FONT.semibold, fontSize: 15, color: C.inkDark },
   empty: {
     fontFamily: FONT.regular, fontSize: 15, color: C.creamDim, textAlign: 'center',
     marginTop: 60, lineHeight: 22,

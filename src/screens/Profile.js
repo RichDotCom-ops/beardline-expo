@@ -206,7 +206,7 @@ export default function Profile({ showToast, onOpenGuide }) {
       </View>
 
       <Pressable onPress={confirmErase} style={styles.eraseBtn}>
-        <Icon name="trash" size={17} color="#a03d2a" />
+        <Icon name="trash" size={17} color={C.danger} />
         <Text style={styles.eraseText}>Erase everything</Text>
       </Pressable>
       <View style={{ height: 20 }} />
@@ -233,8 +233,8 @@ const styles = StyleSheet.create({
     borderRadius: 16, paddingHorizontal: 16, height: 52,
     fontFamily: FONT.medium, fontSize: 16, color: C.ink,
   },
-  saveBtn: { backgroundColor: C.ink, borderRadius: 14, paddingHorizontal: 18, height: 52, justifyContent: 'center' },
-  saveBtnText: { fontFamily: FONT.semibold, fontSize: 15, color: C.cream },
+  saveBtn: { backgroundColor: C.cream, borderRadius: 999, paddingHorizontal: 18, height: 52, justifyContent: 'center' },
+  saveBtnText: { fontFamily: FONT.semibold, fontSize: 15, color: C.inkDark },
   optRow: {
     flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 9,
     backgroundColor: C.surface, borderWidth: 1.5, borderColor: C.line,
@@ -274,7 +274,8 @@ const styles = StyleSheet.create({
     borderRadius: 20, padding: 14,
   },
   aboutIcon: {
-    width: 54, height: 54, borderRadius: 16, backgroundColor: C.ink,
+    width: 54, height: 54, borderRadius: 16, backgroundColor: C.surface2,
+    borderWidth: 1, borderColor: C.line,
     alignItems: 'center', justifyContent: 'center',
   },
   privacyCard: {
@@ -286,5 +287,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7,
     marginTop: 22, paddingVertical: 10,
   },
-  eraseText: { fontFamily: FONT.semibold, fontSize: 14.5, color: '#a03d2a' },
+  eraseText: { fontFamily: FONT.semibold, fontSize: 14.5, color: C.danger },
 });

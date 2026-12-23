@@ -137,7 +137,7 @@ export default function CameraCheckIn({ onClose, showToast }) {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: '#171310' },
+  fill: { flex: 1, backgroundColor: '#0e0e11' },
   camera: { flex: 1 },
   permSafe: { flex: 1, backgroundColor: C.bg, justifyContent: 'center', paddingHorizontal: 20 },
   permCard: {
@@ -171,7 +171,9 @@ const styles = StyleSheet.create({
   },
   guideOval: {
     width: 248, height: 330, borderRadius: 160,
-    borderWidth: 2, borderColor: 'rgba(253,249,240,0.75)',
+    borderWidth: 2, borderColor: 'rgba(240,138,36,0.9)',
+    shadowColor: '#f08a24', shadowOpacity: 0.45, shadowRadius: 18,
+    shadowOffset: { width: 0, height: 0 },
   },
   guideText: {
     fontFamily: FONT.semibold, fontSize: 13.5, color: C.cream, marginTop: 16,
@@ -186,7 +188,7 @@ const styles = StyleSheet.create({
     width: 76, height: 76, borderRadius: 38, borderWidth: 4, borderColor: C.cream,
     alignItems: 'center', justifyContent: 'center',
   },
-  shutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: C.cream },
+  shutterInner: { width: 58, height: 58, borderRadius: 29, backgroundColor: C.accent },
   preview: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   previewBar: {
     position: 'absolute', bottom: 0, left: 0, right: 0,

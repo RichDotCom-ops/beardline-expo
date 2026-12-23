@@ -7,12 +7,13 @@ import {
   View, Text, Pressable, ScrollView, Image, StyleSheet, Alert,
 } from 'react-native';
 import { C, FONT } from '../theme';
-import { GOAL_DAYS, goalTitle } from '../data';
+import { goalTitle } from '../data';
 import {
   useStore, dayNumber, photosByDayAsc, photoForDay, nextMilestone,
   formatDayDate, deletePhoto,
 } from '../store';
 import Icon from '../components/Icon';
+import { SAMPLE_STAGES } from '../imagery';
 import { Kicker, SerifTitle, Chip, SectionHead, PrimaryButton } from '../components/ui';
 
 function CompareSlider({ before, after }) {
@@ -42,8 +43,8 @@ function CompareSlider({ before, after }) {
         )}
         <View style={[styles.handle, { left: handleX - 1 }]}>
           <View style={styles.knob}>
-            <Icon name="chevL" size={13} color={C.ink} strokeWidth={2.4} />
-            <Icon name="chevR" size={13} color={C.ink} strokeWidth={2.4} />
+            <Icon name="chevL" size={13} color={C.inkDark} strokeWidth={2.4} />
+            <Icon name="chevR" size={13} color={C.inkDark} strokeWidth={2.4} />
           </View>
         </View>
         <View style={styles.tagL}>
@@ -92,20 +93,29 @@ export default function Progress({ onOpenCamera, onOpenTimelapse }) {
 
   return (
     <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-      <Kicker style={{ marginTop: 4 }}>{goalTitle(profile?.goal)} · Goal day {GOAL_DAYS}</Kicker>
+      <Kicker style={{ marginTop: 4 }}>{goalTitle(profile?.goal)} · Day 1 → today</Kicker>
       <SerifTitle style={{ marginTop: 4 }}>Your progress</SerifTitle>
 
       {dayPhotos.length === 0 && (
         <View style={styles.emptyCard}>
-          <Text style={styles.emptyTitle}>No check-ins yet</Text>
+          <Text style={styles.emptyTitle}>It starts on Day 1</Text>
           <Text style={styles.emptyText}>
             Your progress story starts with one photo. Same light, same angle — future you
             will thank you for starting today.
           </Text>
+          <View style={styles.sampleRow}>
+            {SAMPLE_STAGES.map((s) => (
+              <View key={s.day} style={styles.sampleItem}>
+                <Image source={s.img} style={styles.sampleImg} />
+                <Text style={styles.sampleCap}>Day {s.day}</Text>
+              </View>
+            ))}
+          </View>
+          <Text style={styles.sampleNote}>A sample journey — yours will be your own photos.</Text>
           <PrimaryButton
             label="Take your first photo"
             onPress={onOpenCamera}
-            icon={<Icon name="camera" size={19} color={C.cream} />}
+            icon={<Icon name="camera" size={19} color={C.inkDark} />}
             style={{ marginTop: 14 }}
           />
         </View>
@@ -205,6 +215,11 @@ const styles = StyleSheet.create({
   },
   emptyTitle: { fontFamily: FONT.serifBold, fontSize: 21, color: C.ink },
   emptyText: { fontFamily: FONT.regular, fontSize: 14, color: C.muted, lineHeight: 21, marginTop: 6 },
+  sampleRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
+  sampleItem: { flex: 1 },
+  sampleImg: { width: '100%', height: 92, borderRadius: 14, backgroundColor: C.surface2 },
+  sampleCap: { fontFamily: FONT.semibold, fontSize: 11, color: C.ink2, marginTop: 5, textAlign: 'center' },
+  sampleNote: { fontFamily: FONT.regular, fontSize: 12, color: C.faint, marginTop: 8 },
   compare: {
     height: 220, borderRadius: 22, overflow: 'hidden', marginTop: 14,
     borderWidth: 1, borderColor: C.line, backgroundColor: C.inkSoft, position: 'relative',

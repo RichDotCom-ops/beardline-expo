@@ -4,12 +4,13 @@
 // start date comes from Q3, the struggle highlights a fix guide.
 import React, { useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, TextInput, StyleSheet,
+  View, Text, Pressable, ScrollView, TextInput, StyleSheet, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { C, FONT } from '../theme';
 import { GOALS, STRUGGLES, DURATIONS } from '../data';
 import { saveProfile, startOfDay } from '../store';
+import { MAN_DAY1 } from '../imagery';
 import Icon, { BeardGlyph } from '../components/Icon';
 import { Dots, PrimaryButton, GhostButton, Radio } from '../components/ui';
 
@@ -42,6 +43,15 @@ export default function Onboarding() {
       <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {step === 0 && (
           <>
+            <View style={styles.hero}>
+              <Image source={MAN_DAY1} style={styles.heroImg} resizeMode="cover" />
+              <View style={styles.heroSparkle}>
+                <Icon name="sparkle" size={20} color={C.goldBright} />
+              </View>
+              <View style={styles.heroTag}>
+                <Text style={styles.heroTagText}>Day 1 · Your start</Text>
+              </View>
+            </View>
             <Text style={styles.headline}>What’s your{'\n'}beard goal?</Text>
             <Text style={styles.sub}>Pick the style you’re growing toward.{'\n'}You can change it anytime.</Text>
             {GOALS.map((g) => {
@@ -215,10 +225,24 @@ const styles = StyleSheet.create({
   cardTitle: { fontFamily: FONT.bold, fontSize: 17, color: C.ink },
   optTitle: { fontFamily: FONT.bold, fontSize: 16, color: C.ink },
   cardBlurb: { fontFamily: FONT.regular, fontSize: 13.5, color: C.muted, lineHeight: 19, marginTop: 2 },
+  hero: {
+    marginTop: 14, height: 196, borderRadius: 28, overflow: 'hidden',
+    backgroundColor: C.surface2, position: 'relative',
+  },
+  heroImg: { width: '100%', height: '100%' },
+  heroSparkle: { position: 'absolute', top: 14, right: 14 },
+  heroTag: {
+    position: 'absolute', bottom: 12, left: 12,
+    backgroundColor: 'rgba(20,21,25,0.72)', borderRadius: 999,
+    paddingVertical: 6, paddingHorizontal: 12,
+  },
+  heroTagText: { fontFamily: FONT.bold, fontSize: 11.5, letterSpacing: 0.4, color: C.cream },
   note: {
     marginTop: 18,
-    backgroundColor: C.ink,
-    borderRadius: 18,
+    backgroundColor: C.surface,
+    borderWidth: 1,
+    borderColor: C.line,
+    borderRadius: 20,
     paddingVertical: 16,
     paddingHorizontal: 18,
     flexDirection: 'row',

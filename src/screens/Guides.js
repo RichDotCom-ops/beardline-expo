@@ -2,10 +2,11 @@
 // onboarding), the other two style guides, the fix-a-problem guides
 // (the user's struggle is badged "For you"), and the tips list.
 import React from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Image } from 'react-native';
 import { C, FONT } from '../theme';
 import { GUIDES, TIPS, goalGuide, goalTitle } from '../data';
 import { useStore } from '../store';
+import { guideCover } from '../imagery';
 import Icon, { BeardGlyph } from '../components/Icon';
 import { Kicker, SerifTitle, SectionHead, Chevron } from '../components/ui';
 
@@ -44,9 +45,13 @@ export default function Guides({ onOpenGuide }) {
             <Icon name="chevR" size={14} color="#fff8ec" strokeWidth={2.4} />
           </View>
         </View>
-        <View style={styles.featArt}>
-          <BeardGlyph style={featured.glyph} size={84} />
-        </View>
+        {guideCover(featured) ? (
+          <Image source={guideCover(featured)} style={styles.featArt} resizeMode="cover" />
+        ) : (
+          <View style={styles.featArtGlyph}>
+            <BeardGlyph style={featured.glyph} size={84} />
+          </View>
+        )}
       </Pressable>
 
       {otherStyles.map((g) => (
@@ -115,7 +120,8 @@ const styles = StyleSheet.create({
   cardText: { flex: 1 },
   pressed: { opacity: 0.85 },
   feat: {
-    marginTop: 12, backgroundColor: C.ink, borderRadius: 24, overflow: 'hidden',
+    marginTop: 12, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line,
+    borderRadius: 28, overflow: 'hidden',
     flexDirection: 'row',
   },
   featText: { flex: 1, paddingVertical: 14, paddingLeft: 18, paddingRight: 6 },
@@ -131,7 +137,8 @@ const styles = StyleSheet.create({
     paddingVertical: 8, paddingHorizontal: 14,
   },
   featGoText: { fontFamily: FONT.semibold, fontSize: 13.5, color: '#fff8ec' },
-  featArt: {
+  featArt: { width: 118, height: '100%', minHeight: 158, backgroundColor: C.surface2 },
+  featArtGlyph: {
     width: 118, backgroundColor: C.inkSoft, alignItems: 'center', justifyContent: 'center',
   },
   row: {
