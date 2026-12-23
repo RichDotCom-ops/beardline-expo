@@ -57,6 +57,22 @@ export default function Icon({ name, size = 24, color = C.ink, strokeWidth = 1.9
       </Svg>
     );
   }
+  if (name === 'sparkle') {
+    // Four-point sparkle — the reference's signature accent mark.
+    return (
+      <Svg width={size} height={size} viewBox="0 0 24 24">
+        <Path
+          d="M12 2.5c.8 5.9 2.6 7.7 8.5 8.5-5.9.8-7.7 2.6-8.5 8.5-.8-5.9-2.6-7.7-8.5-8.5 5.9-.8 7.7-2.6 8.5-8.5z"
+          fill={color}
+        />
+        <Path
+          d="M19.5 15.2c.35 2.6 1.15 3.4 3.75 3.75-2.6.35-3.4 1.15-3.75 3.75-.35-2.6-1.15-3.4-3.75-3.75 2.6-.35 3.4-1.15 3.75-3.75z"
+          fill={color}
+          opacity={0.65}
+        />
+      </Svg>
+    );
+  }
   if (name === 'star') {
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24">
@@ -116,9 +132,11 @@ export default function Icon({ name, size = 24, color = C.ink, strokeWidth = 1.9
 }
 
 // The three beard-style glyphs from the mockups (64x64, face + beard).
+// v2: hair is an explicit near-black (C.ink is cream text now) and the
+// mouth cut uses the dark tile color the glyph sits on.
 export function BeardGlyph({ style = 'full', size = 46 }) {
   const skin = C.skin;
-  const hair = C.ink;
+  const hair = '#17130f';
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
       <Ellipse cx="32" cy="27" rx="15.5" ry="18" fill={skin} />
@@ -128,7 +146,7 @@ export function BeardGlyph({ style = 'full', size = 46 }) {
             d="M16.5 23 C16.5 45 22 57 32 57 C42 57 47.5 45 47.5 23 C47.5 34 41 39.5 32 39.5 C23 39.5 16.5 34 16.5 23Z"
             fill={hair}
           />
-          <Path d="M28.5 44.5h7" stroke={C.bg} strokeWidth="2.2" strokeLinecap="round" />
+          <Path d="M28.5 44.5h7" stroke={C.surface2} strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
       {style === 'chin' && (
@@ -141,7 +159,7 @@ export function BeardGlyph({ style = 'full', size = 46 }) {
             d="M22.5 34.5 C26 31 30 31.5 32 33.5 C34 31.5 38 31 41.5 34.5 C38 37.5 34 36.8 32 36 C30 36.8 26 37.5 22.5 34.5Z"
             fill={hair}
           />
-          <Path d="M28.5 41h7" stroke={C.bg} strokeWidth="2.2" strokeLinecap="round" />
+          <Path d="M28.5 41h7" stroke={C.surface2} strokeWidth="2.2" strokeLinecap="round" />
         </>
       )}
       {style === 'top' && (
@@ -159,10 +177,10 @@ export function BeardGlyph({ style = 'full', size = 46 }) {
   );
 }
 
-// The app-icon mark: cream beard + copper mustache on transparent
+// The app-icon mark: cream beard + amber mustache on transparent
 // (the lockup glyph from the mockups). Colors are props so the splash
-// can render it in ink on cream.
-export function LogoMark({ size = 94, beard = '#f6f0e5', stache = '#b06f28' }) {
+// can restyle it.
+export function LogoMark({ size = 94, beard = '#f6f0e5', stache = '#f08a24' }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
       <Path

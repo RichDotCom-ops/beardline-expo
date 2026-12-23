@@ -1,10 +1,10 @@
-// Shared UI primitives — measurements and colors lifted from the
-// approved mockups (styles.css): 54px buttons, 20px card radii,
-// native iOS sizing throughout.
+// Shared UI primitives — v2 premium dark (reference language):
+// 28px card radii, pill controls, one glowing amber accent, and a tab
+// bar with a raised glowing center button for the camera check-in.
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, FONT } from '../theme';
+import { C, FONT, GLOW } from '../theme';
 import Icon from './Icon';
 
 export function Kicker({ children, style }) {
@@ -29,13 +29,13 @@ export function PrimaryButton({ label, onPress, accent = false, icon = null, sty
       onPress={onPress}
       style={({ pressed }) => [
         styles.btn,
-        accent ? styles.btnAccent : styles.btnInk,
+        accent ? styles.btnAccent : styles.btnCream,
         pressed && styles.pressed,
         style,
       ]}
     >
       {icon}
-      <Text style={styles.btnText}>{label}</Text>
+      <Text style={[styles.btnText, accent ? styles.btnTextAccent : styles.btnTextDark]}>{label}</Text>
     </Pressable>
   );
 }
@@ -58,7 +58,7 @@ export function Chip({ label, light = false, accent = false, style }) {
         style,
       ]}
     >
-      <Text style={[styles.chipText, light && { color: C.ink }]}>{label}</Text>
+      <Text style={[styles.chipText, light && { color: C.inkDark }]}>{label}</Text>
     </View>
   );
 }
@@ -98,26 +98,42 @@ export function Chevron({ size = 18 }) {
   return <Icon name="chevR" size={size} color={C.chevron} strokeWidth={2.2} />;
 }
 
-const TABS = [
+// Reference tab bar: five slots, thin line icons, and the middle slot
+// is a raised glowing camera button — the check-in is the app's
+// center of gravity, so it lives one tap away from everywhere.
+const TABS_LEFT = [
   { id: 'today', label: 'Today', icon: 'home' },
   { id: 'progress', label: 'Progress', icon: 'chart' },
+];
+const TABS_RIGHT = [
   { id: 'guides', label: 'Guides', icon: 'book' },
   { id: 'profile', label: 'Profile', icon: 'person' },
 ];
 
-export function TabBar({ tab, onTab }) {
+export function TabBar({ tab, onTab, onCamera }) {
   const insets = useSafeAreaInsets();
+  const renderTab = (t) => {
+    const on = tab === t.id;
+    return (
+      <Pressable key={t.id} onPress={() => onTab(t.id)} style={styles.tab}>
+        <Icon name={t.icon} size={24} color={on ? C.accent : C.faint} strokeWidth={1.8} />
+        <Text style={[styles.tabLabel, on && { color: C.cream }]}>{t.label}</Text>
+      </Pressable>
+    );
+  };
   return (
     <View style={[styles.tabbar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-      {TABS.map((t) => {
-        const on = tab === t.id;
-        return (
-          <Pressable key={t.id} onPress={() => onTab(t.id)} style={styles.tab}>
-            <Icon name={t.icon} size={24} color={on ? C.ink : C.faint} strokeWidth={1.9} />
-            <Text style={[styles.tabLabel, on && { color: C.ink }]}>{t.label}</Text>
-          </Pressable>
-        );
-      })}
+      {TABS_LEFT.map(renderTab)}
+      <View style={styles.centerSlot}>
+        <Pressable
+          onPress={onCamera}
+          style={({ pressed }) => [styles.centerBtn, pressed && styles.pressed]}
+          accessibilityLabel="Take a check-in photo"
+        >
+          <Icon name="camera" size={26} color={C.inkDark} strokeWidth={2} />
+        </Pressable>
+      </View>
+      {TABS_RIGHT.map(renderTab)}
     </View>
   );
 }
@@ -141,31 +157,33 @@ const styles = StyleSheet.create({
     backgroundColor: C.surface,
     borderWidth: 1,
     borderColor: C.line,
-    borderRadius: 20,
+    borderRadius: 24,
   },
   btn: {
     height: 54,
-    borderRadius: 16,
+    borderRadius: 999,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 18,
   },
-  btnInk: { backgroundColor: C.ink },
-  btnAccent: { backgroundColor: C.accent },
-  btnText: { fontFamily: FONT.semibold, fontSize: 16, color: '#fdf9f0' },
-  pressed: { opacity: 0.82 },
+  btnCream: { backgroundColor: C.cream },
+  btnAccent: { backgroundColor: C.accent, ...GLOW },
+  btnText: { fontFamily: FONT.semibold, fontSize: 16 },
+  btnTextDark: { color: C.inkDark },
+  btnTextAccent: { color: '#fff8ec' },
+  pressed: { opacity: 0.85 },
   ghost: { alignItems: 'center', paddingVertical: 12 },
   ghostText: { fontFamily: FONT.medium, fontSize: 14.5, color: C.muted },
   chip: {
-    backgroundColor: C.ink,
-    borderRadius: 8,
-    paddingHorizontal: 9,
+    backgroundColor: 'rgba(20,21,25,0.72)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
     paddingVertical: 5,
     alignSelf: 'flex-start',
   },
-  chipLight: { backgroundColor: 'rgba(253,249,240,0.92)' },
+  chipLight: { backgroundColor: 'rgba(247,242,231,0.94)' },
   chipText: {
     fontFamily: FONT.bold,
     fontSize: 10.5,
@@ -185,13 +203,13 @@ const styles = StyleSheet.create({
   },
   radioOn: { borderColor: C.accent, backgroundColor: C.accent },
   dots: { flexDirection: 'row', gap: 6 },
-  dot: { width: 22, height: 5, borderRadius: 3, backgroundColor: C.line },
+  dot: { width: 22, height: 5, borderRadius: 3, backgroundColor: C.surface2 },
   dotOn: { width: 34, backgroundColor: C.accent },
   secHead: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'baseline',
-    marginTop: 18,
+    marginTop: 20,
     marginBottom: 4,
   },
   secTitle: { fontFamily: FONT.serifBold, fontSize: 19, color: C.ink },
@@ -199,12 +217,26 @@ const styles = StyleSheet.create({
   tabbar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 26,
+    alignItems: 'flex-start',
+    paddingHorizontal: 18,
     paddingTop: 10,
-    backgroundColor: 'rgba(255,253,248,0.96)',
+    backgroundColor: '#1a1b20',
     borderTopWidth: 1,
-    borderTopColor: C.line,
+    borderTopColor: 'rgba(247,242,231,0.06)',
   },
-  tab: { width: 60, alignItems: 'center', gap: 3 },
+  tab: { width: 58, alignItems: 'center', gap: 3, paddingTop: 2 },
   tabLabel: { fontFamily: FONT.semibold, fontSize: 10.5, color: C.faint },
+  centerSlot: { width: 64, alignItems: 'center' },
+  centerBtn: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: C.accent,
+    borderWidth: 5,
+    borderColor: '#1a1b20',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ translateY: -20 }],
+    ...GLOW,
+  },
 });
