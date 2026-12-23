@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#26201a",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "package": "com.hassan.beardline"
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "buildNumber": "1",
+      "bundleIdentifier": "com.hassan.beardline",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Beardline uses your camera only to take your beard progress photos. They stay on your phone and are never uploaded.",
+        "NSMicrophoneUsageDescription": "Beardline never records audio or video with sound. This is included only because the camera library contains microphone-related code.",
+        "NSPhotoLibraryUsageDescription": "Beardline lets you pick an existing photo from your library as a check-in. Photos stay on your phone and are never uploaded."
+      },
+      "supportsTablet": false
+    },
+    "name": "Beardline",
+    "orientation": "portrait",
+    "owner": "solohassen",
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f6f0e5",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "barcodeScannerEnabled": false,
+          "cameraPermission": "Beardline uses your camera only to take your beard progress photos. They stay on your phone and are never uploaded.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Beardline lets you pick an existing photo from your library as a check-in. Photos stay on your phone and are never uploaded."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "scheme": "beardline",
+    "slug": "beardline",
+    "userInterfaceStyle": "light",
+    "version": "1.0.0",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "935526db-f5a7-4277-9f24-385f3af4be27"
+      }
+    }
+  }
+}
