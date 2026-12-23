@@ -87,7 +87,7 @@ function Shell() {
         {tab === 'profile' && <Profile showToast={showToast} onOpenGuide={setGuideId} />}
       </View>
 
-      <TabBar tab={tab} onTab={setTab} />
+      <TabBar tab={tab} onTab={setTab} onCamera={() => setCameraOpen(true)} />
 
       {toast ? (
         <View style={styles.toast} pointerEvents="none">
@@ -141,7 +141,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <SafeAreaView style={styles.root} edges={['top']}>
         {fontsReady ? <Shell /> : <JsSplash />}
       </SafeAreaView>
@@ -157,16 +157,20 @@ const styles = StyleSheet.create({
     flex: 1, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center',
   },
   splashTile: {
-    width: 104, height: 104, borderRadius: 26, backgroundColor: C.ink,
+    width: 104, height: 104, borderRadius: 28, backgroundColor: C.surface,
+    borderWidth: 1, borderColor: C.line,
     alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#f08a24', shadowOpacity: 0.35, shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 }, elevation: 6,
   },
   splashName: { fontFamily: FONT.serifBold, fontSize: 30, color: C.ink, marginTop: 18 },
   splashTag: { fontFamily: FONT.regular, fontSize: 14.5, color: C.muted, marginTop: 5 },
   toast: {
-    position: 'absolute', left: 24, right: 24, bottom: 108,
-    backgroundColor: C.ink, borderRadius: 999, paddingVertical: 11, paddingHorizontal: 18,
+    position: 'absolute', left: 24, right: 24, bottom: 118,
+    backgroundColor: C.surface2, borderWidth: 1, borderColor: C.line,
+    borderRadius: 999, paddingVertical: 11, paddingHorizontal: 18,
     alignItems: 'center',
-    shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
     elevation: 4,
   },
   toastText: { fontFamily: FONT.semibold, fontSize: 14, color: C.cream },

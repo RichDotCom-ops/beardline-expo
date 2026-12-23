@@ -1,5 +1,47 @@
 # Beardline — Build Notes
 
+## v2 — dark premium redesign (2026-12-22, local commit, NOT pushed/built)
+
+Hassan's direction: copy the design language of a dark smart-lamp app
+reference (near-black UI, glowing amber accent, big rounded cards,
+greeting header, raised center tab button) — and the journey starts at
+**Day 1**, never framed around Day 60.
+
+- **Palette (src/theme.js):** bg `#141519`, cards `#1f2127`/`#26282f`,
+  cream text `#f7f2e7`, one glowing amber accent `#f08a24` (evolved from
+  v1 copper), light peach `#f4dcc9` reserved for the Home hero card.
+  Fraunces + Outfit unchanged. `app.json`: `userInterfaceStyle: "dark"`,
+  splash bg `#141519`.
+- **Components:** greeting header (round avatar + name + sparkle + dark
+  circular + button); new **growth chart card** (react-native-svg —
+  cumulative check-ins by day, glowing amber line + soft fill, Day 1 →
+  Today axis, honest empty state); **peach hero card** on Home = the
+  featured guide with photo + accent pill; Day card keeps a Day 1 → Day 60
+  progress bar (Day 60 is only the distant goal marker) and shows the
+  sample portrait with a "Sample" tag until the user has a photo;
+  **tab bar is now 5 slots** — Today, Progress, raised glowing amber
+  CAMERA button (opens check-in directly), Guides, Profile.
+- **Person imagery (assets/man-*.jpg):** photorealistic AI-generated man
+  (image tool; base portrait + chained edits so identity/shirt/light stay
+  consistent): Day 1 clean-shaven, Day 7 stubble, Day 21 short beard,
+  Day 60 full beard, plus a mustache-led portrait for the Top & Mustache
+  guide. Used ONLY as clearly-labeled sample/onboarding/guide imagery —
+  the user's own photos remain the real content (Progress empty state
+  labels the strip "A sample journey").
+- **Behavior:** identical to v1 — same storage keys, onboarding logic,
+  compare slider, timelapse, guides, reminders, settings. Visual only.
+  Day-1 anchoring: new `phaseForDay` 'start' phase for Day 1.
+- **Verified (renders, NOT a device test):** `expo lint` 0 problems,
+  `expo-doctor` 20/20, `expo export` ios + web OK. Full web-export
+  click-through in headless Chromium (390×844 @2x), zero console errors,
+  two seeded states (fresh Day 1; Day 7 with 2 check-ins) — shots in
+  `render-shots-v2/`. Camera screen rendered its permission card and the
+  live view (Chromium fake-camera pattern) with the amber guide oval.
+  Real camera capture / persistence / notifications still need Hassan's
+  TestFlight test, same as v1.
+
+---
+
 Beard growth tracker. Expo SDK 58 / React Native, plain JS, tab-state
 shell (mirrors the Focera project conventions). Bundle ID
 `com.hassan.beardline`, version 1.0.0, build 1. Working name "Beardline",

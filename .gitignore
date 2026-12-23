@@ -4,3 +4,4 @@ dist/
 *.log
 .DS_Store
 upload-state.json
+dist-web/
